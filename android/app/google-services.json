@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "901974606881",
+    "project_id": "bingo-b7dd1",
+    "storage_bucket": "bingo-b7dd1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901974606881:android:1cf4b57b88f88a88180f60",
+        "android_client_info": {
+          "package_name": "com.controller.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfTgTbmaNvRIohcDt3VAMomi-nXqPMsT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901974606881:android:eb0e688b15a4c3b7180f60",
+        "android_client_info": {
+          "package_name": "com.example.awra_agent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfTgTbmaNvRIohcDt3VAMomi-nXqPMsT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901974606881:android:9b7a1f42c4ef7317180f60",
+        "android_client_info": {
+          "package_name": "com.example.bingo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfTgTbmaNvRIohcDt3VAMomi-nXqPMsT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901974606881:android:53952703b33a636b180f60",
+        "android_client_info": {
+          "package_name": "com.example.cartela_picker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfTgTbmaNvRIohcDt3VAMomi-nXqPMsT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901974606881:android:542f1c78e6a6585f180f60",
+        "android_client_info": {
+          "package_name": "com.transfer.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfTgTbmaNvRIohcDt3VAMomi-nXqPMsT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
