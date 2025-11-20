@@ -68,43 +68,43 @@ class SendCreditDialog extends StackedView<SendCreditDialogModel> {
                         ],
                       ),
                     ),
-                    verticalSpaceSmall,
-                    Autocomplete(
-                      optionsBuilder: (textEditingValue) {
-                        if (textEditingValue.text.isEmpty) {
-                          return const Iterable<String>.empty();
-                        }
-                        return viewModel.names
-                            .where(
-                              (element) => element.toLowerCase().contains(
-                                textEditingValue.text.toLowerCase(),
-                              ),
-                            )
-                            .toList();
-                      },
-                      fieldViewBuilder: (
-                        context,
-                        controller,
-                        focusNode,
-                        onFieldSubmitted,
-                      ) {
-                        return TextFormField(
-                          controller: controller,
-                          focusNode: focusNode,
-                          validator: AppValidators.cropierValidator,
-                          decoration: InputDecoration(
-                            labelText: "username",
-                            border: OutlineInputBorder(
-                              borderRadius: AppBorderRadius.large,
-                            ),
-                          ),
-                        );
-                      },
-                      onSelected: (value) {
-                        viewModel.onUsernameChanged(value);
-                      },
-                    ),
 
+                    // verticalSpaceSmall,
+                    // Autocomplete(
+                    //   optionsBuilder: (textEditingValue) {
+                    //     if (textEditingValue.text.isEmpty) {
+                    //       return const Iterable<String>.empty();
+                    //     }
+                    //     return viewModel.names
+                    //         .where(
+                    //           (element) => element.toLowerCase().contains(
+                    //             textEditingValue.text.toLowerCase(),
+                    //           ),
+                    //         )
+                    //         .toList();
+                    //   },
+                    //   fieldViewBuilder: (
+                    //     context,
+                    //     controller,
+                    //     focusNode,
+                    //     onFieldSubmitted,
+                    //   ) {
+                    //     return TextFormField(
+                    //       controller: controller,
+                    //       focusNode: focusNode,
+                    //       validator: AppValidators.cropierValidator,
+                    //       decoration: InputDecoration(
+                    //         labelText: "username",
+                    //         border: OutlineInputBorder(
+                    //           borderRadius: AppBorderRadius.large,
+                    //         ),
+                    //       ),
+                    //     );
+                    //   },
+                    //   onSelected: (value) {
+                    //     viewModel.onUsernameChanged(value);
+                    //   },
+                    // ),
                     verticalSpaceMedium,
 
                     Flexible(
@@ -116,6 +116,20 @@ class SendCreditDialog extends StackedView<SendCreditDialogModel> {
                       ),
                     ),
 
+                    viewModel.isDeposit
+                        ? verticalSpaceSmall
+                        : const SizedBox.shrink(),
+                    viewModel.isDeposit
+                        ? Flexible(
+                          child: buildTextForm(
+                            context: context,
+                            controller: viewModel.percentageController,
+                            label: 'percentage',
+                            // validator: AppValidators.amountValidator,
+                          ),
+                        )
+                        : const SizedBox.shrink(),
+
                     verticalSpaceSmall,
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -125,7 +139,11 @@ class SendCreditDialog extends StackedView<SendCreditDialogModel> {
                           child: buildElevatedButton(
                             width: double.infinity,
                             context: context,
-                            onPressed: viewModel.sendCredit,
+                            onPressed:
+                                () => viewModel.sendCredit(
+                                  username: request.data['user'],
+                                  branchname: request.data['branch'],
+                                ),
                             label: 'Send',
                             lableStyle: AppTextSstyle.baseSemiBold,
                           ),
@@ -157,11 +175,9 @@ class SendCreditDialog extends StackedView<SendCreditDialogModel> {
   SendCreditDialogModel viewModelBuilder(BuildContext context) =>
       SendCreditDialogModel();
 
-  @override
-  void onViewModelReady(SendCreditDialogModel viewModel) {
-    viewModel.names =
-        viewModel.agent.users.values.map((e) => e as String).toList();
-    // TODO: implement onViewModelReady
-    super.onViewModelReady(viewModel);
-  }
+  // @override
+  // void onViewModelReady(SendCreditDialogModel viewModel) {
+  //   // TODO: implement onViewModelReady
+  //   super.onViewModelReady(viewModel);
+  // }
 }

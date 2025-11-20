@@ -2,7 +2,7 @@ import 'package:awra_agent/app/app.locator.dart';
 import 'package:awra_agent/constants/app_strings.dart';
 import 'package:awra_agent/constants/bingo_defaults.dart';
 import 'package:awra_agent/constants/router.dart';
-import 'package:awra_agent/models/agent.dart';
+import 'package:awra_agent/models/admin.dart';
 import 'package:awra_agent/models/branch.dart';
 import 'package:awra_agent/models/user.dart';
 import 'package:awra_agent/services/google_sheets_service.dart';
@@ -17,7 +17,7 @@ import 'package:uuid/uuid.dart';
 final _userService = locator<UserService>();
 
 final _gsheet1 = locator<GoogleSheetsService>(param1: dotenv.get('SHEET_ID_1'));
-final _gsheet2 = locator<GoogleSheetsService>(param1: dotenv.get('SHEET_ID_2'));
+// final _gsheet2 = locator<GoogleSheetsService>(param1: dotenv.get('SHEET_ID_2'));
 
 class AuthService extends CloudDatabaseService {
   final firebaseAuth = FirebaseAuth.instance;
@@ -30,6 +30,7 @@ class AuthService extends CloudDatabaseService {
     required String userName,
     required String password,
   }) async {
+    final List<String> splittedUsername = userName.split('.');
     try {
       final data = await firebaseAuth.signInWithEmailAndPassword(
         email: userName + AppString.domain,
@@ -37,8 +38,7 @@ class AuthService extends CloudDatabaseService {
       );
 
       if (data.user != null) {
-        final List<String> splittedUsername = userName.split('.');
-        await _userService.getAgent(splittedUsername[0]);
+        await _userService.getAdmin(splittedUsername[0]);
       }
 
       return true;
@@ -73,7 +73,7 @@ class AuthService extends CloudDatabaseService {
   }) async {
     // FirebaseAuth auth = FirebaseAuth.instance;
     // FirebaseFirestore firestore = FirebaseFirestore.instance;
-    Agent agent = _userService.agent!;
+    Admin admin = _userService.admin!;
 
     String email1 = "$name${AppString.domain}";
     String email2 = "$name.$branchName${AppString.domain}";
@@ -127,7 +127,7 @@ class AuthService extends CloudDatabaseService {
           .doc(branchName);
       DocumentReference agentUsersRef = firestore
           .collection(AppString.agents)
-          .doc(agent.name);
+          .doc(admin.name);
 
       await firestore.runTransaction((transaction) async {
         // Create croupier document
@@ -137,18 +137,18 @@ class AuthService extends CloudDatabaseService {
         // Create branch document inside branches collection
         transaction.set(branchRef, branch.toJson());
 
-        // Add user to agent's users collection
+        // Add user to admin's users collection
         transaction.set(agentUsersRef, {
           "users": {branch.id: "$name.$branchName"},
         }, SetOptions(merge: true));
       });
 
       _gsheet1.appendDataWithFormula('Shops', [
-        [agent.name, name, branchName, password],
+        [admin.name, name, branchName, password],
       ]);
-      _gsheet2.appendAbrahamShops('Shops', [
-        [agent.name, name, branchName, password],
-      ]);
+      // _gsheet2.appendAbrahamShops('Shops', [
+      //   [admin.name, name, branchName, password],
+      // ]);
       print("Users and Firestore setup completed!");
       return "Users created successfully!";
     } on FirebaseAuthException catch (e) {
@@ -166,7 +166,7 @@ class AuthService extends CloudDatabaseService {
   }) async {
     // FirebaseAuth auth = FirebaseAuth.instance;
     // FirebaseFirestore firestore = FirebaseFirestore.instance;
-    Agent agent = _userService.agent!;
+    Admin admin = _userService.admin!;
 
     // String email1 = "$name${AppString.domain}";
     String email2 = "$name.$branchName${AppString.domain}";
@@ -194,23 +194,23 @@ class AuthService extends CloudDatabaseService {
           .doc(branchName);
       DocumentReference agentUsersRef = firestore
           .collection(AppString.agents)
-          .doc(agent.name);
+          .doc(admin.name);
 
       await firestore.runTransaction((transaction) async {
         // Create branch document inside branches collection
         transaction.set(branchRef, branch.toJson());
 
-        // Add user to agent's users collection
+        // Add user to admin's users collection
         transaction.set(agentUsersRef, {
           "users": {branch.id: "$name.$branchName"},
         }, SetOptions(merge: true));
       });
       _gsheet1.appendDataWithFormula('Shops', [
-        [agent.name, name, branchName, password],
+        [admin.name, name, branchName, password],
       ]);
-      _gsheet2.appendAbrahamShops('Shops', [
-        [agent.name, name, branchName, password],
-      ]);
+      // _gsheet2.appendAbrahamShops('Shops', [
+      //   [admin.name, name, branchName, password],
+      // ]);
       print("Users and Firestore setup completed!");
       return "Users created successfully!";
     } on FirebaseAuthException catch (e) {

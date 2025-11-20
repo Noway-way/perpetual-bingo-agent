@@ -6,7 +6,7 @@ class AppString {
   static const String name = 'name';
   static const String agents = 'agents';
   static const String transactions = 'transactions';
-
+  static const String admins = 'admins';
   static const String username = 'username';
   static const String branchname = 'branchname';
   static const String photoUrl = 'photo_url';
@@ -34,5 +34,5 @@ class AppString {
   static const String windowsVersion = '1.0.0';
   // ------Urls
   static const String domain = '@awragames.com';
-  static const String currentVersion = '1.0.0';
+  static const String currentVersion = '1.0.1';
 }

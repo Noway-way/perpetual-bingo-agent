@@ -15,6 +15,7 @@ class Branch with _$Branch {
     required String name,
     required SettingItem settingOptions,
     required Credit credit,
+    @Default(null) location,
   }) = _Branch;
 
   factory Branch.fromJson(Map<String, Object?> json) => _$BranchFromJson(json);

@@ -12,8 +12,7 @@ part of 'setting_item.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 SettingItem _$SettingItemFromJson(Map<String, dynamic> json) {
   return _SettingItem.fromJson(json);
@@ -36,9 +35,8 @@ mixin _$SettingItem {
 /// @nodoc
 abstract class $SettingItemCopyWith<$Res> {
   factory $SettingItemCopyWith(
-    SettingItem value,
-    $Res Function(SettingItem) then,
-  ) = _$SettingItemCopyWithImpl<$Res, SettingItem>;
+          SettingItem value, $Res Function(SettingItem) then) =
+      _$SettingItemCopyWithImpl<$Res, SettingItem>;
   @useResult
   $Res call({Map<int, Cartela> cartelas});
 }
@@ -57,17 +55,15 @@ class _$SettingItemCopyWithImpl<$Res, $Val extends SettingItem>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? cartelas = null}) {
-    return _then(
-      _value.copyWith(
-            cartelas:
-                null == cartelas
-                    ? _value.cartelas
-                    : cartelas // ignore: cast_nullable_to_non_nullable
-                        as Map<int, Cartela>,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? cartelas = null,
+  }) {
+    return _then(_value.copyWith(
+      cartelas: null == cartelas
+          ? _value.cartelas
+          : cartelas // ignore: cast_nullable_to_non_nullable
+              as Map<int, Cartela>,
+    ) as $Val);
   }
 }
 
@@ -75,9 +71,8 @@ class _$SettingItemCopyWithImpl<$Res, $Val extends SettingItem>
 abstract class _$$SettingItemImplCopyWith<$Res>
     implements $SettingItemCopyWith<$Res> {
   factory _$$SettingItemImplCopyWith(
-    _$SettingItemImpl value,
-    $Res Function(_$SettingItemImpl) then,
-  ) = __$$SettingItemImplCopyWithImpl<$Res>;
+          _$SettingItemImpl value, $Res Function(_$SettingItemImpl) then) =
+      __$$SettingItemImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({Map<int, Cartela> cartelas});
@@ -88,24 +83,22 @@ class __$$SettingItemImplCopyWithImpl<$Res>
     extends _$SettingItemCopyWithImpl<$Res, _$SettingItemImpl>
     implements _$$SettingItemImplCopyWith<$Res> {
   __$$SettingItemImplCopyWithImpl(
-    _$SettingItemImpl _value,
-    $Res Function(_$SettingItemImpl) _then,
-  ) : super(_value, _then);
+      _$SettingItemImpl _value, $Res Function(_$SettingItemImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of SettingItem
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? cartelas = null}) {
-    return _then(
-      _$SettingItemImpl(
-        cartelas:
-            null == cartelas
-                ? _value._cartelas
-                : cartelas // ignore: cast_nullable_to_non_nullable
-                    as Map<int, Cartela>,
-      ),
-    );
+  $Res call({
+    Object? cartelas = null,
+  }) {
+    return _then(_$SettingItemImpl(
+      cartelas: null == cartelas
+          ? _value._cartelas
+          : cartelas // ignore: cast_nullable_to_non_nullable
+              as Map<int, Cartela>,
+    ));
   }
 }
 
@@ -113,7 +106,7 @@ class __$$SettingItemImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SettingItemImpl with DiagnosticableTreeMixin implements _SettingItem {
   const _$SettingItemImpl({required final Map<int, Cartela> cartelas})
-    : _cartelas = cartelas;
+      : _cartelas = cartelas;
 
   factory _$SettingItemImpl.fromJson(Map<String, dynamic> json) =>
       _$$SettingItemImplFromJson(json);
@@ -162,7 +155,9 @@ class _$SettingItemImpl with DiagnosticableTreeMixin implements _SettingItem {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SettingItemImplToJson(this);
+    return _$$SettingItemImplToJson(
+      this,
+    );
   }
 }
 

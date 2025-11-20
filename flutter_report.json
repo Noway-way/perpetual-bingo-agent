@@ -1,0 +1,255 @@
+{
+  "total_files": 50,
+  "files": [
+    {
+      "name": "firebase_options.dart",
+      "path": "firebase_options.dart",
+      "lines": 62
+    },
+    {
+      "name": "main.dart",
+      "path": "main.dart",
+      "lines": 39
+    },
+    {
+      "name": "app.dart",
+      "path": "app\\app.dart",
+      "lines": 32
+    },
+    {
+      "name": "app.dialogs.dart",
+      "path": "app\\app.dialogs.dart",
+      "lines": 29
+    },
+    {
+      "name": "app.locator.dart",
+      "path": "app\\app.locator.dart",
+      "lines": 34
+    },
+    {
+      "name": "app_colors.dart",
+      "path": "constants\\app_colors.dart",
+      "lines": 13
+    },
+    {
+      "name": "app_strings.dart",
+      "path": "constants\\app_strings.dart",
+      "lines": 38
+    },
+    {
+      "name": "app_styles.dart",
+      "path": "constants\\app_styles.dart",
+      "lines": 379
+    },
+    {
+      "name": "app_validators.dart",
+      "path": "constants\\app_validators.dart",
+      "lines": 82
+    },
+    {
+      "name": "bingo_defaults.dart",
+      "path": "constants\\bingo_defaults.dart",
+      "lines": 13
+    },
+    {
+      "name": "bingo_patterns.dart",
+      "path": "constants\\bingo_patterns.dart",
+      "lines": 419
+    },
+    {
+      "name": "constants.dart",
+      "path": "constants\\constants.dart",
+      "lines": 9
+    },
+    {
+      "name": "router.dart",
+      "path": "constants\\router.dart",
+      "lines": 29
+    },
+    {
+      "name": "style_constant.dart",
+      "path": "constants\\style_constant.dart",
+      "lines": 59
+    },
+    {
+      "name": "agent.dart",
+      "path": "models\\agent.dart",
+      "lines": 17
+    },
+    {
+      "name": "branch.dart",
+      "path": "models\\branch.dart",
+      "lines": 22
+    },
+    {
+      "name": "cartela.dart",
+      "path": "models\\cartela.dart",
+      "lines": 30
+    },
+    {
+      "name": "credit.dart",
+      "path": "models\\credit.dart",
+      "lines": 33
+    },
+    {
+      "name": "setting_item.dart",
+      "path": "models\\setting_item.dart",
+      "lines": 18
+    },
+    {
+      "name": "transactions.dart",
+      "path": "models\\transactions.dart",
+      "lines": 31
+    },
+    {
+      "name": "user.dart",
+      "path": "models\\user.dart",
+      "lines": 18
+    },
+    {
+      "name": "auth_service.dart",
+      "path": "services\\auth_service.dart",
+      "lines": 227
+    },
+    {
+      "name": "google_sheets_service.dart",
+      "path": "services\\google_sheets_service.dart",
+      "lines": 190
+    },
+    {
+      "name": "shared_preferences_service.dart",
+      "path": "services\\shared_preferences_service.dart",
+      "lines": 136
+    },
+    {
+      "name": "user_service.dart",
+      "path": "services\\user_service.dart",
+      "lines": 120
+    },
+    {
+      "name": "cloud_database.dart",
+      "path": "services\\helpers\\cloud_database.dart",
+      "lines": 478
+    },
+    {
+      "name": "connection.dart",
+      "path": "services\\helpers\\connection.dart",
+      "lines": 13
+    },
+    {
+      "name": "utils.dart",
+      "path": "services\\helpers\\utils.dart",
+      "lines": 37
+    },
+    {
+      "name": "app_colors.dart",
+      "path": "ui\\common\\app_colors.dart",
+      "lines": 3
+    },
+    {
+      "name": "ui_helpers.dart",
+      "path": "ui\\common\\ui_helpers.dart",
+      "lines": 76
+    },
+    {
+      "name": "create_user_dialog.dart",
+      "path": "ui\\dialogs\\create_user\\create_user_dialog.dart",
+      "lines": 90
+    },
+    {
+      "name": "create_user_dialog_model.dart",
+      "path": "ui\\dialogs\\create_user\\create_user_dialog_model.dart",
+      "lines": 100
+    },
+    {
+      "name": "send_credit_dialog.dart",
+      "path": "ui\\dialogs\\send_credit\\send_credit_dialog.dart",
+      "lines": 167
+    },
+    {
+      "name": "send_credit_dialog_model.dart",
+      "path": "ui\\dialogs\\send_credit\\send_credit_dialog_model.dart",
+      "lines": 84
+    },
+    {
+      "name": "dashboard_view.dart",
+      "path": "ui\\views\\dashboard\\dashboard_view.dart",
+      "lines": 363
+    },
+    {
+      "name": "dashboard_viewmodel.dart",
+      "path": "ui\\views\\dashboard\\dashboard_viewmodel.dart",
+      "lines": 75
+    },
+    {
+      "name": "login_view.dart",
+      "path": "ui\\views\\login\\login_view.dart",
+      "lines": 66
+    },
+    {
+      "name": "login_viewmodel.dart",
+      "path": "ui\\views\\login\\login_viewmodel.dart",
+      "lines": 62
+    },
+    {
+      "name": "start_up_view.dart",
+      "path": "ui\\views\\start_up\\start_up_view.dart",
+      "lines": 26
+    },
+    {
+      "name": "start_up_viewmodel.dart",
+      "path": "ui\\views\\start_up\\start_up_viewmodel.dart",
+      "lines": 22
+    },
+    {
+      "name": "common_widgets.dart",
+      "path": "ui\\widgets\\common_widgets.dart",
+      "lines": 89
+    },
+    {
+      "name": "icon_button_tonal.dart",
+      "path": "ui\\widgets\\icon_button_tonal.dart",
+      "lines": 36
+    },
+    {
+      "name": "loading_indicator.dart",
+      "path": "ui\\widgets\\loading_indicator.dart",
+      "lines": 346
+    },
+    {
+      "name": "animated_gradient.dart",
+      "path": "ui\\widgets\\common\\animated_gradient.dart",
+      "lines": 57
+    },
+    {
+      "name": "map.dart",
+      "path": "ui\\widgets\\common\\map.dart",
+      "lines": 0
+    },
+    {
+      "name": "credit.dart",
+      "path": "ui\\widgets\\common\\credit\\credit.dart",
+      "lines": 43
+    },
+    {
+      "name": "transactions.dart",
+      "path": "ui\\widgets\\common\\transactions\\transactions.dart",
+      "lines": 85
+    },
+    {
+      "name": "transactions_model.dart",
+      "path": "ui\\widgets\\common\\transactions\\transactions_model.dart",
+      "lines": 29
+    },
+    {
+      "name": "users.dart",
+      "path": "ui\\widgets\\common\\users\\users.dart",
+      "lines": 51
+    },
+    {
+      "name": "users_model.dart",
+      "path": "ui\\widgets\\common\\users\\users_model.dart",
+      "lines": 166
+    }
+  ]
+}

@@ -11,11 +11,12 @@ _$TransactionsImpl _$$TransactionsImplFromJson(Map<String, dynamic> json) =>
       amount: (json['amount'] as num).toInt(),
       date: const TimestampConverter().fromJson(json['date'] as Timestamp),
       fromTo: json['fromTo'] as String,
-      transactionType: $enumDecode(
-        _$TransactionTypeEnumMap,
-        json['transactionType'],
-      ),
+      transactionType:
+          $enumDecode(_$TransactionTypeEnumMap, json['transactionType']),
       id: json['id'] as String,
+      adminId: json['adminId'] as String,
+      percentage: (json['percentage'] as num).toInt(),
+      settled: json['settled'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$TransactionsImplToJson(_$TransactionsImpl instance) =>
@@ -25,6 +26,9 @@ Map<String, dynamic> _$$TransactionsImplToJson(_$TransactionsImpl instance) =>
       'fromTo': instance.fromTo,
       'transactionType': _$TransactionTypeEnumMap[instance.transactionType]!,
       'id': instance.id,
+      'adminId': instance.adminId,
+      'percentage': instance.percentage,
+      'settled': instance.settled,
     };
 
 const _$TransactionTypeEnumMap = {

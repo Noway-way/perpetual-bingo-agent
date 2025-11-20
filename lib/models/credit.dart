@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:flutter/foundation.dart';
 
@@ -13,6 +14,7 @@ class Credit with _$Credit {
     required int availableCredit,
     required int cashEarned,
     required int cashPaid,
+    int? currentCredit,
     required List<CreditHistory> creditHistorys,
   }) = _Credit;
 
@@ -22,7 +24,7 @@ class Credit with _$Credit {
 @freezed
 class CreditHistory with _$CreditHistory {
   const factory CreditHistory({
-    required DateTime? date,
+    @DateTimeTimestampConverter() DateTime? dateandtime,
     required int? percent,
     required int creditAmount,
     required int cashAmount,
@@ -30,4 +32,24 @@ class CreditHistory with _$CreditHistory {
 
   factory CreditHistory.fromJson(Map<String, Object?> json) =>
       _$CreditHistoryFromJson(json);
+}
+
+class DateTimeTimestampConverter implements JsonConverter<DateTime?, Object?> {
+  const DateTimeTimestampConverter();
+
+  @override
+  DateTime? fromJson(Object? json) {
+    if (json is Timestamp) {
+      return json.toDate();
+    } else if (json is String) {
+      return DateTime.parse(json);
+    } else if (json == null) {
+      return null;
+    } else {
+      throw ArgumentError('Cannot convert $DateTime.parse(json) to DateTime');
+    }
+  }
+
+  @override
+  Object toJson(DateTime? object) => object?.toIso8601String() ?? ''; // Convert to ISO 8601 string
 }

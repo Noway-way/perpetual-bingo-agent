@@ -16,7 +16,6 @@ _$SettingItemImpl _$$SettingItemImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$SettingItemImplToJson(_$SettingItemImpl instance) =>
     <String, dynamic>{
-      'cartelas': instance.cartelas.map(
-        (k, e) => MapEntry(k.toString(), e.toJson()),
-      ),
+      'cartelas':
+          instance.cartelas.map((k, e) => MapEntry(k.toString(), e.toJson())),
     };

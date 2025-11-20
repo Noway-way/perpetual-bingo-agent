@@ -12,6 +12,9 @@ class Transactions with _$Transactions {
     required String fromTo,
     required TransactionType transactionType,
     required String id,
+    required String adminId,
+    required int percentage,
+    @Default(false) bool settled,
   }) = _Transactions;
 
   factory Transactions.fromJson(Map<String, dynamic> json) =>

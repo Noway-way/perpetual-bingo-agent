@@ -3,7 +3,7 @@ import 'dart:async';
 // import 'package:awra_games/app/app.locator.dart';
 // import 'package:awra_games/services/theme_controller_service.dart';
 import 'package:awra_agent/constants/app_strings.dart';
-import 'package:awra_agent/models/agent.dart';
+import 'package:awra_agent/models/admin.dart';
 // import 'package:awra_agent/models/user.dart';
 import 'package:flutter/material.dart';
 
@@ -40,7 +40,7 @@ class SharedPreferencesService {
     return result;
   }
 
-  Future<void> saveUserPrefs(Agent user) async {
+  Future<void> saveUserPrefs(Admin user) async {
     await setUsername(user.name);
     // setPhotoUrl(user.photoUrl);
   }

@@ -12,8 +12,7 @@ part of 'cartela.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 Cartela _$CartelaFromJson(Map<String, dynamic> json) {
   return _Cartela.fromJson(json);
@@ -55,31 +54,28 @@ class _$CartelaCopyWithImpl<$Res, $Val extends Cartela>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? cartelaNumbers = null}) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as int,
-            cartelaNumbers:
-                null == cartelaNumbers
-                    ? _value.cartelaNumbers
-                    : cartelaNumbers // ignore: cast_nullable_to_non_nullable
-                        as List<CartelaNumber>,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? id = null,
+    Object? cartelaNumbers = null,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      cartelaNumbers: null == cartelaNumbers
+          ? _value.cartelaNumbers
+          : cartelaNumbers // ignore: cast_nullable_to_non_nullable
+              as List<CartelaNumber>,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$CartelaImplCopyWith<$Res> implements $CartelaCopyWith<$Res> {
   factory _$$CartelaImplCopyWith(
-    _$CartelaImpl value,
-    $Res Function(_$CartelaImpl) then,
-  ) = __$$CartelaImplCopyWithImpl<$Res>;
+          _$CartelaImpl value, $Res Function(_$CartelaImpl) then) =
+      __$$CartelaImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int id, List<CartelaNumber> cartelaNumbers});
@@ -90,39 +86,36 @@ class __$$CartelaImplCopyWithImpl<$Res>
     extends _$CartelaCopyWithImpl<$Res, _$CartelaImpl>
     implements _$$CartelaImplCopyWith<$Res> {
   __$$CartelaImplCopyWithImpl(
-    _$CartelaImpl _value,
-    $Res Function(_$CartelaImpl) _then,
-  ) : super(_value, _then);
+      _$CartelaImpl _value, $Res Function(_$CartelaImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of Cartela
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? id = null, Object? cartelaNumbers = null}) {
-    return _then(
-      _$CartelaImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as int,
-        cartelaNumbers:
-            null == cartelaNumbers
-                ? _value._cartelaNumbers
-                : cartelaNumbers // ignore: cast_nullable_to_non_nullable
-                    as List<CartelaNumber>,
-      ),
-    );
+  $Res call({
+    Object? id = null,
+    Object? cartelaNumbers = null,
+  }) {
+    return _then(_$CartelaImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      cartelaNumbers: null == cartelaNumbers
+          ? _value._cartelaNumbers
+          : cartelaNumbers // ignore: cast_nullable_to_non_nullable
+              as List<CartelaNumber>,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$CartelaImpl implements _Cartela {
-  _$CartelaImpl({
-    required this.id,
-    required final List<CartelaNumber> cartelaNumbers,
-  }) : _cartelaNumbers = cartelaNumbers;
+  _$CartelaImpl(
+      {required this.id, required final List<CartelaNumber> cartelaNumbers})
+      : _cartelaNumbers = cartelaNumbers;
 
   factory _$CartelaImpl.fromJson(Map<String, dynamic> json) =>
       _$$CartelaImplFromJson(json);
@@ -148,19 +141,14 @@ class _$CartelaImpl implements _Cartela {
         (other.runtimeType == runtimeType &&
             other is _$CartelaImpl &&
             (identical(other.id, id) || other.id == id) &&
-            const DeepCollectionEquality().equals(
-              other._cartelaNumbers,
-              _cartelaNumbers,
-            ));
+            const DeepCollectionEquality()
+                .equals(other._cartelaNumbers, _cartelaNumbers));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    const DeepCollectionEquality().hash(_cartelaNumbers),
-  );
+      runtimeType, id, const DeepCollectionEquality().hash(_cartelaNumbers));
 
   /// Create a copy of Cartela
   /// with the given fields replaced by the non-null parameter values.
@@ -172,15 +160,16 @@ class _$CartelaImpl implements _Cartela {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CartelaImplToJson(this);
+    return _$$CartelaImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _Cartela implements Cartela {
-  factory _Cartela({
-    required final int id,
-    required final List<CartelaNumber> cartelaNumbers,
-  }) = _$CartelaImpl;
+  factory _Cartela(
+      {required final int id,
+      required final List<CartelaNumber> cartelaNumbers}) = _$CartelaImpl;
 
   factory _Cartela.fromJson(Map<String, dynamic> json) = _$CartelaImpl.fromJson;
 
@@ -220,9 +209,8 @@ mixin _$CartelaNumber {
 /// @nodoc
 abstract class $CartelaNumberCopyWith<$Res> {
   factory $CartelaNumberCopyWith(
-    CartelaNumber value,
-    $Res Function(CartelaNumber) then,
-  ) = _$CartelaNumberCopyWithImpl<$Res, CartelaNumber>;
+          CartelaNumber value, $Res Function(CartelaNumber) then) =
+      _$CartelaNumberCopyWithImpl<$Res, CartelaNumber>;
   @useResult
   $Res call({int position, int? value, bool selected});
 }
@@ -246,26 +234,20 @@ class _$CartelaNumberCopyWithImpl<$Res, $Val extends CartelaNumber>
     Object? value = freezed,
     Object? selected = null,
   }) {
-    return _then(
-      _value.copyWith(
-            position:
-                null == position
-                    ? _value.position
-                    : position // ignore: cast_nullable_to_non_nullable
-                        as int,
-            value:
-                freezed == value
-                    ? _value.value
-                    : value // ignore: cast_nullable_to_non_nullable
-                        as int?,
-            selected:
-                null == selected
-                    ? _value.selected
-                    : selected // ignore: cast_nullable_to_non_nullable
-                        as bool,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      position: null == position
+          ? _value.position
+          : position // ignore: cast_nullable_to_non_nullable
+              as int,
+      value: freezed == value
+          ? _value.value
+          : value // ignore: cast_nullable_to_non_nullable
+              as int?,
+      selected: null == selected
+          ? _value.selected
+          : selected // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ) as $Val);
   }
 }
 
@@ -273,9 +255,8 @@ class _$CartelaNumberCopyWithImpl<$Res, $Val extends CartelaNumber>
 abstract class _$$CartelaNumberImplCopyWith<$Res>
     implements $CartelaNumberCopyWith<$Res> {
   factory _$$CartelaNumberImplCopyWith(
-    _$CartelaNumberImpl value,
-    $Res Function(_$CartelaNumberImpl) then,
-  ) = __$$CartelaNumberImplCopyWithImpl<$Res>;
+          _$CartelaNumberImpl value, $Res Function(_$CartelaNumberImpl) then) =
+      __$$CartelaNumberImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int position, int? value, bool selected});
@@ -286,9 +267,8 @@ class __$$CartelaNumberImplCopyWithImpl<$Res>
     extends _$CartelaNumberCopyWithImpl<$Res, _$CartelaNumberImpl>
     implements _$$CartelaNumberImplCopyWith<$Res> {
   __$$CartelaNumberImplCopyWithImpl(
-    _$CartelaNumberImpl _value,
-    $Res Function(_$CartelaNumberImpl) _then,
-  ) : super(_value, _then);
+      _$CartelaNumberImpl _value, $Res Function(_$CartelaNumberImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of CartelaNumber
   /// with the given fields replaced by the non-null parameter values.
@@ -299,36 +279,28 @@ class __$$CartelaNumberImplCopyWithImpl<$Res>
     Object? value = freezed,
     Object? selected = null,
   }) {
-    return _then(
-      _$CartelaNumberImpl(
-        position:
-            null == position
-                ? _value.position
-                : position // ignore: cast_nullable_to_non_nullable
-                    as int,
-        value:
-            freezed == value
-                ? _value.value
-                : value // ignore: cast_nullable_to_non_nullable
-                    as int?,
-        selected:
-            null == selected
-                ? _value.selected
-                : selected // ignore: cast_nullable_to_non_nullable
-                    as bool,
-      ),
-    );
+    return _then(_$CartelaNumberImpl(
+      position: null == position
+          ? _value.position
+          : position // ignore: cast_nullable_to_non_nullable
+              as int,
+      value: freezed == value
+          ? _value.value
+          : value // ignore: cast_nullable_to_non_nullable
+              as int?,
+      selected: null == selected
+          ? _value.selected
+          : selected // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$CartelaNumberImpl implements _CartelaNumber {
-  _$CartelaNumberImpl({
-    required this.position,
-    this.value,
-    this.selected = false,
-  });
+  _$CartelaNumberImpl(
+      {required this.position, this.value, this.selected = false});
 
   factory _$CartelaNumberImpl.fromJson(Map<String, dynamic> json) =>
       _$$CartelaNumberImplFromJson(json);
@@ -372,16 +344,17 @@ class _$CartelaNumberImpl implements _CartelaNumber {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CartelaNumberImplToJson(this);
+    return _$$CartelaNumberImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _CartelaNumber implements CartelaNumber {
-  factory _CartelaNumber({
-    required final int position,
-    final int? value,
-    final bool selected,
-  }) = _$CartelaNumberImpl;
+  factory _CartelaNumber(
+      {required final int position,
+      final int? value,
+      final bool selected}) = _$CartelaNumberImpl;
 
   factory _CartelaNumber.fromJson(Map<String, dynamic> json) =
       _$CartelaNumberImpl.fromJson;

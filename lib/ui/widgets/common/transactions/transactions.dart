@@ -58,12 +58,26 @@ class Transactions extends StackedView<TransactionsModel> {
                         ),
                         style: AppTextSstyle.lgBold,
                       ),
-                      subtitle: Text(
-                        viewModel.transactons![index].fromTo,
-                        style: AppTextSstyle.baseRegular,
+                      subtitle: Row(
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                viewModel.transactons![index].fromTo,
+                                style: AppTextSstyle.baseRegular,
+                              ),
+                              Text(
+                                '${viewModel.transactons![index].percentage} %'
+                                    .toString(),
+                                style: AppTextSstyle.baseRegular,
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                       trailing: Text(
-                        DateFormat.yMMMMEEEEd().format(
+                        DateFormat.yMEd().format(
                           viewModel.transactons![index].date,
                         ),
                       ),

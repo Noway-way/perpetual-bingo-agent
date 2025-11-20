@@ -12,8 +12,7 @@ part of 'transactions.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 Transactions _$TransactionsFromJson(Map<String, dynamic> json) {
   return _Transactions.fromJson(json);
@@ -27,6 +26,9 @@ mixin _$Transactions {
   String get fromTo => throw _privateConstructorUsedError;
   TransactionType get transactionType => throw _privateConstructorUsedError;
   String get id => throw _privateConstructorUsedError;
+  String get adminId => throw _privateConstructorUsedError;
+  int get percentage => throw _privateConstructorUsedError;
+  bool get settled => throw _privateConstructorUsedError;
 
   /// Serializes this Transactions to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -41,17 +43,18 @@ mixin _$Transactions {
 /// @nodoc
 abstract class $TransactionsCopyWith<$Res> {
   factory $TransactionsCopyWith(
-    Transactions value,
-    $Res Function(Transactions) then,
-  ) = _$TransactionsCopyWithImpl<$Res, Transactions>;
+          Transactions value, $Res Function(Transactions) then) =
+      _$TransactionsCopyWithImpl<$Res, Transactions>;
   @useResult
-  $Res call({
-    int amount,
-    @TimestampConverter() DateTime date,
-    String fromTo,
-    TransactionType transactionType,
-    String id,
-  });
+  $Res call(
+      {int amount,
+      @TimestampConverter() DateTime date,
+      String fromTo,
+      TransactionType transactionType,
+      String id,
+      String adminId,
+      int percentage,
+      bool settled});
 }
 
 /// @nodoc
@@ -74,37 +77,44 @@ class _$TransactionsCopyWithImpl<$Res, $Val extends Transactions>
     Object? fromTo = null,
     Object? transactionType = null,
     Object? id = null,
+    Object? adminId = null,
+    Object? percentage = null,
+    Object? settled = null,
   }) {
-    return _then(
-      _value.copyWith(
-            amount:
-                null == amount
-                    ? _value.amount
-                    : amount // ignore: cast_nullable_to_non_nullable
-                        as int,
-            date:
-                null == date
-                    ? _value.date
-                    : date // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            fromTo:
-                null == fromTo
-                    ? _value.fromTo
-                    : fromTo // ignore: cast_nullable_to_non_nullable
-                        as String,
-            transactionType:
-                null == transactionType
-                    ? _value.transactionType
-                    : transactionType // ignore: cast_nullable_to_non_nullable
-                        as TransactionType,
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      amount: null == amount
+          ? _value.amount
+          : amount // ignore: cast_nullable_to_non_nullable
+              as int,
+      date: null == date
+          ? _value.date
+          : date // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      fromTo: null == fromTo
+          ? _value.fromTo
+          : fromTo // ignore: cast_nullable_to_non_nullable
+              as String,
+      transactionType: null == transactionType
+          ? _value.transactionType
+          : transactionType // ignore: cast_nullable_to_non_nullable
+              as TransactionType,
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      adminId: null == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as String,
+      percentage: null == percentage
+          ? _value.percentage
+          : percentage // ignore: cast_nullable_to_non_nullable
+              as int,
+      settled: null == settled
+          ? _value.settled
+          : settled // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ) as $Val);
   }
 }
 
@@ -112,18 +122,19 @@ class _$TransactionsCopyWithImpl<$Res, $Val extends Transactions>
 abstract class _$$TransactionsImplCopyWith<$Res>
     implements $TransactionsCopyWith<$Res> {
   factory _$$TransactionsImplCopyWith(
-    _$TransactionsImpl value,
-    $Res Function(_$TransactionsImpl) then,
-  ) = __$$TransactionsImplCopyWithImpl<$Res>;
+          _$TransactionsImpl value, $Res Function(_$TransactionsImpl) then) =
+      __$$TransactionsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int amount,
-    @TimestampConverter() DateTime date,
-    String fromTo,
-    TransactionType transactionType,
-    String id,
-  });
+  $Res call(
+      {int amount,
+      @TimestampConverter() DateTime date,
+      String fromTo,
+      TransactionType transactionType,
+      String id,
+      String adminId,
+      int percentage,
+      bool settled});
 }
 
 /// @nodoc
@@ -131,9 +142,8 @@ class __$$TransactionsImplCopyWithImpl<$Res>
     extends _$TransactionsCopyWithImpl<$Res, _$TransactionsImpl>
     implements _$$TransactionsImplCopyWith<$Res> {
   __$$TransactionsImplCopyWithImpl(
-    _$TransactionsImpl _value,
-    $Res Function(_$TransactionsImpl) _then,
-  ) : super(_value, _then);
+      _$TransactionsImpl _value, $Res Function(_$TransactionsImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of Transactions
   /// with the given fields replaced by the non-null parameter values.
@@ -145,49 +155,59 @@ class __$$TransactionsImplCopyWithImpl<$Res>
     Object? fromTo = null,
     Object? transactionType = null,
     Object? id = null,
+    Object? adminId = null,
+    Object? percentage = null,
+    Object? settled = null,
   }) {
-    return _then(
-      _$TransactionsImpl(
-        amount:
-            null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                    as int,
-        date:
-            null == date
-                ? _value.date
-                : date // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        fromTo:
-            null == fromTo
-                ? _value.fromTo
-                : fromTo // ignore: cast_nullable_to_non_nullable
-                    as String,
-        transactionType:
-            null == transactionType
-                ? _value.transactionType
-                : transactionType // ignore: cast_nullable_to_non_nullable
-                    as TransactionType,
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-      ),
-    );
+    return _then(_$TransactionsImpl(
+      amount: null == amount
+          ? _value.amount
+          : amount // ignore: cast_nullable_to_non_nullable
+              as int,
+      date: null == date
+          ? _value.date
+          : date // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      fromTo: null == fromTo
+          ? _value.fromTo
+          : fromTo // ignore: cast_nullable_to_non_nullable
+              as String,
+      transactionType: null == transactionType
+          ? _value.transactionType
+          : transactionType // ignore: cast_nullable_to_non_nullable
+              as TransactionType,
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      adminId: null == adminId
+          ? _value.adminId
+          : adminId // ignore: cast_nullable_to_non_nullable
+              as String,
+      percentage: null == percentage
+          ? _value.percentage
+          : percentage // ignore: cast_nullable_to_non_nullable
+              as int,
+      settled: null == settled
+          ? _value.settled
+          : settled // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TransactionsImpl implements _Transactions {
-  const _$TransactionsImpl({
-    required this.amount,
-    @TimestampConverter() required this.date,
-    required this.fromTo,
-    required this.transactionType,
-    required this.id,
-  });
+  const _$TransactionsImpl(
+      {required this.amount,
+      @TimestampConverter() required this.date,
+      required this.fromTo,
+      required this.transactionType,
+      required this.id,
+      required this.adminId,
+      required this.percentage,
+      this.settled = false});
 
   factory _$TransactionsImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionsImplFromJson(json);
@@ -203,10 +223,17 @@ class _$TransactionsImpl implements _Transactions {
   final TransactionType transactionType;
   @override
   final String id;
+  @override
+  final String adminId;
+  @override
+  final int percentage;
+  @override
+  @JsonKey()
+  final bool settled;
 
   @override
   String toString() {
-    return 'Transactions(amount: $amount, date: $date, fromTo: $fromTo, transactionType: $transactionType, id: $id)';
+    return 'Transactions(amount: $amount, date: $date, fromTo: $fromTo, transactionType: $transactionType, id: $id, adminId: $adminId, percentage: $percentage, settled: $settled)';
   }
 
   @override
@@ -219,13 +246,17 @@ class _$TransactionsImpl implements _Transactions {
             (identical(other.fromTo, fromTo) || other.fromTo == fromTo) &&
             (identical(other.transactionType, transactionType) ||
                 other.transactionType == transactionType) &&
-            (identical(other.id, id) || other.id == id));
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.adminId, adminId) || other.adminId == adminId) &&
+            (identical(other.percentage, percentage) ||
+                other.percentage == percentage) &&
+            (identical(other.settled, settled) || other.settled == settled));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, amount, date, fromTo, transactionType, id);
+  int get hashCode => Object.hash(runtimeType, amount, date, fromTo,
+      transactionType, id, adminId, percentage, settled);
 
   /// Create a copy of Transactions
   /// with the given fields replaced by the non-null parameter values.
@@ -237,18 +268,22 @@ class _$TransactionsImpl implements _Transactions {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TransactionsImplToJson(this);
+    return _$$TransactionsImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _Transactions implements Transactions {
-  const factory _Transactions({
-    required final int amount,
-    @TimestampConverter() required final DateTime date,
-    required final String fromTo,
-    required final TransactionType transactionType,
-    required final String id,
-  }) = _$TransactionsImpl;
+  const factory _Transactions(
+      {required final int amount,
+      @TimestampConverter() required final DateTime date,
+      required final String fromTo,
+      required final TransactionType transactionType,
+      required final String id,
+      required final String adminId,
+      required final int percentage,
+      final bool settled}) = _$TransactionsImpl;
 
   factory _Transactions.fromJson(Map<String, dynamic> json) =
       _$TransactionsImpl.fromJson;
@@ -264,6 +299,12 @@ abstract class _Transactions implements Transactions {
   TransactionType get transactionType;
   @override
   String get id;
+  @override
+  String get adminId;
+  @override
+  int get percentage;
+  @override
+  bool get settled;
 
   /// Create a copy of Transactions
   /// with the given fields replaced by the non-null parameter values.

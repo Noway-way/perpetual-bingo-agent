@@ -21,7 +21,7 @@ class LoginViewModel extends BaseViewModel {
     if (formKey.currentState!.validate()) {
       setBusy(true);
       var result = await _authService.signInWithEmail(
-        userName: "${usernameController.text.trim().toLowerCase()}.agent",
+        userName: "${usernameController.text.trim().toLowerCase()}.admin",
         password: passwordController.text,
       );
 
@@ -31,8 +31,7 @@ class LoginViewModel extends BaseViewModel {
         } else {
           await _dialogService.showDialog(
             title: 'Login Failure',
-            description:
-                'Something went wrong. Please contact the administrators/Owners.',
+            description: 'Something went wrong. Please try again.',
           );
         }
       } else {

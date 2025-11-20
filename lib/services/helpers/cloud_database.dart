@@ -1,15 +1,17 @@
 import 'package:awra_agent/app/app.locator.dart';
 import 'package:awra_agent/constants/app_strings.dart';
-import 'package:awra_agent/models/agent.dart';
+import 'package:awra_agent/models/admin.dart';
+import 'package:awra_agent/models/branch.dart';
 import 'package:awra_agent/models/credit.dart';
 import 'package:awra_agent/models/transactions.dart';
+// import 'package:awra_agent/models/user.dart';
 import 'package:awra_agent/services/google_sheets_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 final _gsheet1 = locator<GoogleSheetsService>(param1: dotenv.get('SHEET_ID_1'));
-final _gsheet2 = locator<GoogleSheetsService>(param1: dotenv.get('SHEET_ID_2'));
+// final _gsheet2 = locator<GoogleSheetsService>(param1: dotenv.get('SHEET_ID_2'));
 
 abstract class CloudDatabaseService {
   final FirebaseFirestore firestore = FirebaseFirestore.instance;
@@ -29,25 +31,23 @@ abstract class CloudDatabaseService {
     }
   }
 
-  Stream<Agent> getUserStream({required String doc}) {
+  Future<Admin> getAdminData({required String doc}) async {
+    print('doc: $doc');
     try {
-      final response = firestore
-          .collection(AppString.agents)
-          .doc(doc)
-          .snapshots()
-          .map((event) => Agent.fromJson(event.data()!));
-
-      return response;
+      final response =
+          await firestore.collection(AppString.admins).doc(doc).get();
+      print('response: ${response.data()}');
+      return Admin.fromJson(response.data()!);
     } catch (e) {
       debugPrint('$e ----- Error on CloudFetchAll');
       rethrow;
     }
   }
 
-  Stream<List<Transactions>> getTransactionsStream(String? agentId) {
+  Stream<List<Transactions>> getTransactionsStream(String? adminId) {
     return firestore
-        .collection(AppString.agents)
-        .doc(agentId)
+        .collection(AppString.admins)
+        .doc(adminId)
         .collection(AppString.transactions)
         .orderBy('date', descending: true)
         .snapshots()
@@ -79,78 +79,156 @@ abstract class CloudDatabaseService {
     }
   }
 
+  Future<Branch> getBranch({
+    required String croupierId,
+    required String branchId,
+  }) async {
+    try {
+      final branch =
+          await firestore
+              .collection(AppString.croupier)
+              .doc(croupierId)
+              .collection(AppString.branches)
+              .doc(branchId)
+              .get();
+      return Branch.fromJson(branch.data()!);
+    } catch (e) {
+      debugPrint('$e ----- Error on GetCreditStream');
+      rethrow;
+    }
+  }
+
+  Future<List<String>> getAllCroupiers() async {
+    try {
+      final response = await firestore.collection(AppString.croupier).get();
+      return response.docs.map((e) => e.id).toList();
+    } catch (e) {
+      debugPrint('$e ----- Error on GetCreditStream');
+      rethrow;
+    }
+  }
+
+  Future<List<String>> getRecentlyActiveCroupiers({int days = 1}) async {
+    try {
+      // 1. Calculate the date and time for two weeks ago from now.
+      final twoWeeksAgo = DateTime.now().subtract(Duration(days: days));
+
+      // 2. Add a .where() clause to filter the documents.
+      final response =
+          await firestore
+              .collection(AppString.croupier)
+              .where('lastSeen', isGreaterThanOrEqualTo: twoWeeksAgo)
+              .get();
+      return response.docs.map((e) => e.id).toList();
+    } catch (e) {
+      // Note: Updated the error message to match the function.
+      debugPrint('$e ----- Error on getRecentlyActiveCroupiers');
+      rethrow;
+    }
+  }
+
+  Future<void> settleTransaction(Transactions transaction) async {
+    await firestore
+        .collection(AppString.admins)
+        .doc(transaction.adminId)
+        .collection(AppString.transactions)
+        .doc(transaction.id)
+        .update({'settled': true});
+  }
+
   Future<String> processTransaction({
     required String croupierId,
     required String branchId,
-    required String agentId,
+    required String adminId,
     required num amount,
     required TransactionType type,
+    required int percentage,
   }) async {
-    DocumentReference userBalanceRef = firestore
+    print(
+      'processTransaction called with: croupierId=$croupierId, branchId=$branchId, adminId=$adminId, amount=$amount, type=$type, percentage=$percentage',
+    );
+    DocumentReference branchRef = firestore
         .collection(AppString.croupier)
         .doc(croupierId)
         .collection(AppString.branches)
         .doc(branchId);
 
-    DocumentReference agentBalanceRef = firestore
-        .collection(AppString.agents)
-        .doc(agentId);
+    DocumentReference adminRef = firestore
+        .collection(AppString.admins)
+        .doc(adminId);
 
-    DocumentReference userTransactionRef =
-        userBalanceRef
-            .collection("transactions")
-            .doc(); // Auto-generated transaction ID
+    // DocumentReference userTransactionRef =
+    //     userBalanceRef
+    //         .collection("transactions")
+    //         .doc(); // Auto-generated transaction ID
 
-    DocumentReference agentTransactionRef =
-        agentBalanceRef.collection("transactions").doc();
-
+    DocumentReference adminTransactionRef =
+        adminRef.collection(AppString.transactions).doc();
+    final values = [
+      [
+        adminId,
+        croupierId,
+        branchId,
+        amount,
+        (amount * (percentage / 100)).toInt(),
+        DateTime.now().toIso8601String(),
+        percentage,
+      ],
+    ];
     return firestore
         .runTransaction((transaction) async {
           // Get user balance
-          DocumentSnapshot userSnapshot = await transaction.get(userBalanceRef);
+          DocumentSnapshot branchSnapshot = await transaction.get(branchRef);
 
           // Get agent balance
-          DocumentSnapshot agentSnapshot = await transaction.get(
-            agentBalanceRef,
-          );
+          // DocumentSnapshot adminSnapshot = await transaction.get(
+          //   adminTransactionRef,
+          // );
 
-          double agentBalance =
-              (agentSnapshot.exists &&
-                      agentSnapshot.data() != null &&
-                      agentSnapshot.data() is Map &&
-                      (agentSnapshot.data() as Map).containsKey("balance"))
-                  ? (agentSnapshot["balance"] as num).toDouble()
-                  : 0.0;
-          double userBalance =
-              (userSnapshot.exists &&
-                      userSnapshot.data() != null &&
-                      userSnapshot.data() is Map)
-                  ? (userSnapshot[AppString.credit]['availableCredit'] as num)
-                      .toDouble()
-                  : 0.0;
-          // Ensure the agent has enough balance
-          if (agentBalance < amount && type == TransactionType.deposit) {
-            throw Exception("Agent does not have enough balance.");
+          // double agentBalance =
+          //     (adminSnapshot.exists &&
+          //             adminSnapshot.data() != null &&
+          //             adminSnapshot.data() is Map &&
+          //             (adminSnapshot.data() as Map).containsKey("balance"))
+          //         ? (adminSnapshot["balance"] as num).toDouble()
+          //         : 0.0;
+          final branchData = branchSnapshot.data() as Map<String, dynamic>?;
+          print("branch raw data: ${branchSnapshot.data()}");
+          double branchBalance = 0.0;
+
+          if (branchData != null &&
+              branchData.containsKey(AppString.credit) &&
+              branchData[AppString.credit] != null &&
+              branchData[AppString.credit] is Map &&
+              (branchData[AppString.credit] as Map).containsKey(
+                'availableCredit',
+              )) {
+            branchBalance =
+                (branchData[AppString.credit]['availableCredit'] as num)
+                    .toDouble();
           }
 
-          if (userBalance < amount && type == TransactionType.withdrawal) {
+          // Ensure the agent has enough balance
+          // if (agentBalance < amount && type == TransactionType.deposit) {
+          //   throw Exception("Agent does not have enough balance.");
+          // }
+          if (branchBalance < amount && type == TransactionType.withdrawal) {
             throw Exception("User does not have enough balance.");
           }
 
           // Update user balance
 
-          transaction.update(userBalanceRef, {
+          transaction.update(branchRef, {
             "credit.availableCredit": FieldValue.increment(
               type == TransactionType.deposit ? amount : -amount,
             ),
           });
-
-          // Update agent balance
-          transaction.update(agentBalanceRef, {
-            "balance": FieldValue.increment(
-              type == TransactionType.deposit ? -amount : amount,
-            ),
-          });
+          // // Update agent balance
+          // transaction.update(agentBalanceRef, {
+          //   "balance": FieldValue.increment(
+          //     type == TransactionType.deposit ? -amount : amount,
+          //   ),
+          // });
 
           // Create transaction object
           Transactions transactionData = Transactions(
@@ -159,31 +237,40 @@ abstract class CloudDatabaseService {
             fromTo: "$croupierId.$branchId",
             transactionType: type,
             id: '',
+            adminId: adminId,
+            percentage: percentage,
+            // settled: false,
           );
 
           CreditHistory userTransactionData = CreditHistory(
-            date: DateTime.now(),
-            percent: null,
+            dateandtime: DateTime.now(),
+            percent: percentage,
             creditAmount: amount.toInt(),
-            cashAmount: 0,
+            cashAmount: (amount.toInt() * (percentage / 100)).toInt(),
           );
 
           // // Add transaction to both user and agent records
           // transaction.set(userTransactionRef, transactionData);
-          transaction.set(agentTransactionRef, transactionData.toJson());
-          transaction.set(userTransactionRef, userTransactionData.toJson());
-        })
-        .then((_) {
-          print("Transaction successful!");
-          final values = [
-            [agentId, croupierId, branchId, amount],
-          ];
-          _gsheet2.appendData('Credit', values);
+          transaction.set(adminTransactionRef, transactionData.toJson());
+          transaction.set(branchRef, {
+            'credit': {
+              'creditHistorys': FieldValue.arrayUnion([
+                userTransactionData.toJson(),
+              ]),
+            },
+          }, SetOptions(merge: true));
           return "Transaction successful!";
         })
-        .catchError((error) {
-          print("Transaction failed: $error");
-          return "Transaction failed: $error";
+        .then((value) async {
+          // Append to Google Sheets
+          if (type == TransactionType.deposit) {
+            await _gsheet1.appendData('credit', values);
+          }
+          return value;
+        })
+        .catchError((e) {
+          debugPrint('$e ----- Error on ProcessTransaction 1');
+          return e.toString();
         });
   }
 

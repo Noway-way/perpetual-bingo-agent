@@ -12,8 +12,7 @@ part of 'user.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 AppUser _$AppUserFromJson(Map<String, dynamic> json) {
   return _AppUser.fromJson(json);
@@ -27,6 +26,7 @@ mixin _$AppUser {
   String? get photoUrl => throw _privateConstructorUsedError;
   DateTime? get lastSeen => throw _privateConstructorUsedError;
   DateTime? get createdAt => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get branches => throw _privateConstructorUsedError;
 
   /// Serializes this AppUser to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -42,14 +42,14 @@ abstract class $AppUserCopyWith<$Res> {
   factory $AppUserCopyWith(AppUser value, $Res Function(AppUser) then) =
       _$AppUserCopyWithImpl<$Res, AppUser>;
   @useResult
-  $Res call({
-    String? id,
-    String? email,
-    String? username,
-    String? photoUrl,
-    DateTime? lastSeen,
-    DateTime? createdAt,
-  });
+  $Res call(
+      {String? id,
+      String? email,
+      String? username,
+      String? photoUrl,
+      DateTime? lastSeen,
+      DateTime? createdAt,
+      Map<String, dynamic>? branches});
 }
 
 /// @nodoc
@@ -73,61 +73,56 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
     Object? photoUrl = freezed,
     Object? lastSeen = freezed,
     Object? createdAt = freezed,
+    Object? branches = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                freezed == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            email:
-                freezed == email
-                    ? _value.email
-                    : email // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            username:
-                freezed == username
-                    ? _value.username
-                    : username // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            photoUrl:
-                freezed == photoUrl
-                    ? _value.photoUrl
-                    : photoUrl // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            lastSeen:
-                freezed == lastSeen
-                    ? _value.lastSeen
-                    : lastSeen // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      username: freezed == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String?,
+      photoUrl: freezed == photoUrl
+          ? _value.photoUrl
+          : photoUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastSeen: freezed == lastSeen
+          ? _value.lastSeen
+          : lastSeen // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      branches: freezed == branches
+          ? _value.branches
+          : branches // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>?,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$AppUserImplCopyWith<$Res> implements $AppUserCopyWith<$Res> {
   factory _$$AppUserImplCopyWith(
-    _$AppUserImpl value,
-    $Res Function(_$AppUserImpl) then,
-  ) = __$$AppUserImplCopyWithImpl<$Res>;
+          _$AppUserImpl value, $Res Function(_$AppUserImpl) then) =
+      __$$AppUserImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String? id,
-    String? email,
-    String? username,
-    String? photoUrl,
-    DateTime? lastSeen,
-    DateTime? createdAt,
-  });
+  $Res call(
+      {String? id,
+      String? email,
+      String? username,
+      String? photoUrl,
+      DateTime? lastSeen,
+      DateTime? createdAt,
+      Map<String, dynamic>? branches});
 }
 
 /// @nodoc
@@ -135,9 +130,8 @@ class __$$AppUserImplCopyWithImpl<$Res>
     extends _$AppUserCopyWithImpl<$Res, _$AppUserImpl>
     implements _$$AppUserImplCopyWith<$Res> {
   __$$AppUserImplCopyWithImpl(
-    _$AppUserImpl _value,
-    $Res Function(_$AppUserImpl) _then,
-  ) : super(_value, _then);
+      _$AppUserImpl _value, $Res Function(_$AppUserImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of AppUser
   /// with the given fields replaced by the non-null parameter values.
@@ -150,55 +144,53 @@ class __$$AppUserImplCopyWithImpl<$Res>
     Object? photoUrl = freezed,
     Object? lastSeen = freezed,
     Object? createdAt = freezed,
+    Object? branches = freezed,
   }) {
-    return _then(
-      _$AppUserImpl(
-        id:
-            freezed == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        email:
-            freezed == email
-                ? _value.email
-                : email // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        username:
-            freezed == username
-                ? _value.username
-                : username // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        photoUrl:
-            freezed == photoUrl
-                ? _value.photoUrl
-                : photoUrl // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        lastSeen:
-            freezed == lastSeen
-                ? _value.lastSeen
-                : lastSeen // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$AppUserImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      username: freezed == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String?,
+      photoUrl: freezed == photoUrl
+          ? _value.photoUrl
+          : photoUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastSeen: freezed == lastSeen
+          ? _value.lastSeen
+          : lastSeen // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      branches: freezed == branches
+          ? _value._branches
+          : branches // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$AppUserImpl implements _AppUser {
-  const _$AppUserImpl({
-    this.id,
-    this.email,
-    this.username,
-    this.photoUrl,
-    this.lastSeen,
-    this.createdAt,
-  });
+  const _$AppUserImpl(
+      {this.id,
+      this.email,
+      this.username,
+      this.photoUrl,
+      this.lastSeen,
+      this.createdAt,
+      final Map<String, dynamic>? branches})
+      : _branches = branches;
 
   factory _$AppUserImpl.fromJson(Map<String, dynamic> json) =>
       _$$AppUserImplFromJson(json);
@@ -215,10 +207,19 @@ class _$AppUserImpl implements _AppUser {
   final DateTime? lastSeen;
   @override
   final DateTime? createdAt;
+  final Map<String, dynamic>? _branches;
+  @override
+  Map<String, dynamic>? get branches {
+    final value = _branches;
+    if (value == null) return null;
+    if (_branches is EqualUnmodifiableMapView) return _branches;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
 
   @override
   String toString() {
-    return 'AppUser(id: $id, email: $email, username: $username, photoUrl: $photoUrl, lastSeen: $lastSeen, createdAt: $createdAt)';
+    return 'AppUser(id: $id, email: $email, username: $username, photoUrl: $photoUrl, lastSeen: $lastSeen, createdAt: $createdAt, branches: $branches)';
   }
 
   @override
@@ -235,20 +236,14 @@ class _$AppUserImpl implements _AppUser {
             (identical(other.lastSeen, lastSeen) ||
                 other.lastSeen == lastSeen) &&
             (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+                other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other._branches, _branches));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    email,
-    username,
-    photoUrl,
-    lastSeen,
-    createdAt,
-  );
+  int get hashCode => Object.hash(runtimeType, id, email, username, photoUrl,
+      lastSeen, createdAt, const DeepCollectionEquality().hash(_branches));
 
   /// Create a copy of AppUser
   /// with the given fields replaced by the non-null parameter values.
@@ -260,19 +255,21 @@ class _$AppUserImpl implements _AppUser {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$AppUserImplToJson(this);
+    return _$$AppUserImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _AppUser implements AppUser {
-  const factory _AppUser({
-    final String? id,
-    final String? email,
-    final String? username,
-    final String? photoUrl,
-    final DateTime? lastSeen,
-    final DateTime? createdAt,
-  }) = _$AppUserImpl;
+  const factory _AppUser(
+      {final String? id,
+      final String? email,
+      final String? username,
+      final String? photoUrl,
+      final DateTime? lastSeen,
+      final DateTime? createdAt,
+      final Map<String, dynamic>? branches}) = _$AppUserImpl;
 
   factory _AppUser.fromJson(Map<String, dynamic> json) = _$AppUserImpl.fromJson;
 
@@ -288,6 +285,8 @@ abstract class _AppUser implements AppUser {
   DateTime? get lastSeen;
   @override
   DateTime? get createdAt;
+  @override
+  Map<String, dynamic>? get branches;
 
   /// Create a copy of AppUser
   /// with the given fields replaced by the non-null parameter values.

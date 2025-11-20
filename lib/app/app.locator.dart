@@ -20,18 +20,15 @@ Future<void> setupLocator({
   String? environment,
   EnvironmentFilter? environmentFilter,
 }) async {
-  // Register environments
+// Register environments
   locator.registerEnvironment(
-    environment: environment,
-    environmentFilter: environmentFilter,
-  );
+      environment: environment, environmentFilter: environmentFilter);
 
-  // Register dependencies
+// Register dependencies
   locator.registerLazySingleton(() => AuthService());
   locator.registerLazySingleton(() => UserService());
   locator.registerLazySingleton(() => DialogService());
   locator.registerLazySingleton(() => SharedPreferencesService());
   locator.registerFactoryParam<GoogleSheetsService, String?, dynamic>(
-    (param1, param2) => GoogleSheetsService(spreadsheetId: param1),
-  );
+      (param1, param2) => GoogleSheetsService(spreadsheetId: param1));
 }

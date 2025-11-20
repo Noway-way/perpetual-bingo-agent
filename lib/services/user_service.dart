@@ -1,13 +1,17 @@
 import 'package:awra_agent/app/app.locator.dart';
 import 'package:awra_agent/constants/app_strings.dart';
 // import 'package:awra_agent/constants/router.dart';
-import 'package:awra_agent/models/agent.dart';
+import 'package:awra_agent/models/admin.dart';
+import 'package:awra_agent/models/branch.dart';
 import 'package:awra_agent/models/credit.dart';
 import 'package:awra_agent/models/transactions.dart';
+import 'package:awra_agent/models/user.dart';
 import 'package:awra_agent/services/auth_service.dart';
 
 import 'package:awra_agent/services/helpers/cloud_database.dart';
 import 'package:awra_agent/services/shared_preferences_service.dart';
+import 'package:googleapis/androidpublisher/v3.dart';
+import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
 
 final _authService = locator<AuthService>();
@@ -16,36 +20,27 @@ final _prefs = locator<SharedPreferencesService>();
 
 final _dialogService = locator<DialogService>();
 
-class UserService extends CloudDatabaseService {
-  Agent? _agent;
+class UserService extends CloudDatabaseService with ListenableServiceMixin {
+  Admin? _admin;
 
-  Agent? get agent => _agent;
+  Admin? get admin => _admin;
+
+  final ReactiveList<String> _allUsers = ReactiveList<String>();
+
+  List<String> get allUsers => _allUsers;
+
+  final ReactiveList<String> _activeUsers = ReactiveList<String>();
+
+  List<String> get activeUsers => _activeUsers;
 
   String? _updateVersion;
 
   String? get updateVersion => _updateVersion;
 
-  Future<Agent?> getAgent(String userName) async {
-    try {
-      final userData = await fetchData(path: AppString.agents, doc: userName);
-
-      if (userData == null) return null;
-
-      final user = Agent.fromJson(userData);
-      _agent = user;
-
-      _prefs.saveUserPrefs(user);
-
-      return user;
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Stream<Agent> streamUser(String userName) {
-    final userData = getUserStream(doc: userName);
-    userData.listen((event) => _agent = event);
-    return userData;
+  Future<Admin> getAdmin(String userName) async {
+    _prefs.setUsername(userName);
+    _admin = await getAdminData(doc: userName);
+    return _admin!;
   }
 
   Stream<List<Transactions>> getAgentTransactionsStream(String? agentId) {
@@ -55,25 +50,27 @@ class UserService extends CloudDatabaseService {
   Future<String> sendCredit({
     required String croupierId,
     required String branchId,
-    required String agentId,
+    required String adminId,
     required num amount,
     required TransactionType type,
+    required int percentage,
   }) {
     return processTransaction(
       croupierId: croupierId,
       branchId: branchId,
-      agentId: agentId,
+      adminId: adminId,
       amount: amount,
       type: type,
+      percentage: percentage,
     );
   }
 
-  Stream<Credit> streamUserCredit({
-    required String croupierId,
-    required String branchId,
-  }) {
-    return getCreditStream(croupierId: croupierId, branchId: branchId);
-  }
+  // Stream<Credit> streamUserCredit({
+  //   required String croupierId,
+  //   required String branchId,
+  // }) {
+  //   return getCreditStream(croupierId: croupierId, branchId: branchId);
+  // }
 
   Future<void> checkForUpdate() async {
     _updateVersion = await getCurrentVersion();
@@ -90,5 +87,19 @@ class UserService extends CloudDatabaseService {
 
       // if (response != null) router.goNamed(RouteNames.login.name);
     }
+  }
+
+  Future<void> allCroupiers() async {
+    _allUsers.addAll(await getAllCroupiers());
+    // print('allUsers: $_allUsers');
+  }
+
+  Future<void> activeCroupiers() async {
+    _activeUsers.addAll(await getRecentlyActiveCroupiers());
+    // print('allUsers: $_allUsers');
+  }
+
+  UserService() {
+    listenToReactiveValues([_allUsers, _activeUsers]);
   }
 }

@@ -9,10 +9,9 @@ part of 'cartela.dart';
 _$CartelaImpl _$$CartelaImplFromJson(Map<String, dynamic> json) =>
     _$CartelaImpl(
       id: (json['id'] as num).toInt(),
-      cartelaNumbers:
-          (json['cartelaNumbers'] as List<dynamic>)
-              .map((e) => CartelaNumber.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      cartelaNumbers: (json['cartelaNumbers'] as List<dynamic>)
+          .map((e) => CartelaNumber.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$$CartelaImplToJson(_$CartelaImpl instance) =>

@@ -1,6 +1,6 @@
 import 'package:awra_agent/app/app.locator.dart';
 import 'package:awra_agent/constants/router.dart';
-import 'package:awra_agent/models/agent.dart';
+import 'package:awra_agent/models/admin.dart';
 import 'package:awra_agent/models/transactions.dart';
 import 'package:awra_agent/services/user_service.dart';
 import 'package:flutter/material.dart';
@@ -12,15 +12,17 @@ final _dialogService = locator<DialogService>();
 final _userService = locator<UserService>();
 
 class SendCreditDialogModel extends BaseViewModel {
-  Agent agent = _userService.agent!;
+  Admin admin = _userService.admin!;
 
-  List<String> names = [];
+  List<String> names = _userService.allUsers;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   final TextEditingController amountController = TextEditingController();
 
-  String? selectedName;
+  final TextEditingController percentageController = TextEditingController();
+
+  // String? selectedName;
 
   bool isDeposit = true;
 
@@ -29,17 +31,19 @@ class SendCreditDialogModel extends BaseViewModel {
     rebuildUi();
   }
 
-  void onUsernameChanged(dynamic value) {
-    selectedName = value;
-    names =
-        agent.users.values
-            .map((e) => e as String)
-            .where((element) => element.contains(value))
-            .toList();
-    rebuildUi();
-  }
+  // void onUsernameChanged(dynamic value) {
+  //   selectedName = value;
+  //   names =
+  //       _userService.allUsers
+  //           .where((element) => element.contains(value))
+  //           .toList();
+  //   rebuildUi();
+  // }
 
-  void sendCredit() async {
+  void sendCredit({
+    required String username,
+    required String branchname,
+  }) async {
     if (formKey.currentState!.validate()) {
       // Do something with the data
 
@@ -48,17 +52,22 @@ class SendCreditDialogModel extends BaseViewModel {
 
         description: '''
 Details
-User: $selectedName
+User: $username.$branchname
 Amount: ${amountController.text} Credits
 ''',
       );
-      if ((confirmation?.confirmed ?? false) && selectedName != null) {
-        final splittedName = selectedName!.split('.');
+      if ((confirmation?.confirmed ?? false)) {
+        // final splittedName = selectedName!.split('.');
         final result = await runBusyFuture(
           _userService.sendCredit(
-            croupierId: splittedName[0],
-            branchId: splittedName[1],
-            agentId: agent.name,
+            croupierId: username,
+            branchId: branchname,
+            adminId: admin.name,
+            percentage: int.parse(
+              percentageController.text.isEmpty
+                  ? '0'
+                  : percentageController.text,
+            ),
             amount: int.parse(amountController.text),
             type:
                 isDeposit
