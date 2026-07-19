@@ -3,9 +3,6 @@
         android:label="awra_agent"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
-        <meta-data 
-            android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyBV6bTjE3Hh5JDEnBNKacGIRAr3gDVjP9c"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

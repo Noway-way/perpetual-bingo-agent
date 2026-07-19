@@ -323,7 +323,7 @@ class DashboardView extends StackedView<DashboardViewModel> {
           destinations: [
             NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.person), label: 'Users'),
-            // NavigationDestination(icon: Icon(Icons.map), label: 'Map'),
+            NavigationDestination(icon: Icon(Icons.map), label: 'Map'),
           ],
           onDestinationSelected: viewModel.selectDestination,
           selectedIndex: viewModel.selectedIndex,

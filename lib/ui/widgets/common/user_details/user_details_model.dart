@@ -47,7 +47,7 @@ class UserDetailsModel extends StreamViewModel<List<Branch>> {
 
   // This method is called when the stream emits an error.
   @override
-  void onError(error) {
+  void onError(error, StackTrace? stackTrace) {
     // You can customize error handling here
     setError(error);
   }

@@ -119,6 +119,9 @@ abstract class CloudDatabaseService {
               .collection(AppString.croupier)
               .where('lastSeen', isGreaterThanOrEqualTo: twoWeeksAgo)
               .get();
+      print(
+        'Recently active croupiers response: ${response.docs.map((e) => e.data())}',
+      );
       return response.docs.map((e) => e.id).toList();
     } catch (e) {
       // Note: Updated the error message to match the function.
