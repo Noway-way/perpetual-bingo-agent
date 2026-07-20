@@ -59,7 +59,7 @@ abstract class CloudDatabaseService {
         );
   }
 
-  Stream<Credit> getCreditStream({
+  Future<Credit> getCredits({
     required String croupierId,
     required String branchId,
   }) {
@@ -69,12 +69,12 @@ abstract class CloudDatabaseService {
           .doc(croupierId)
           .collection(AppString.branches)
           .doc(branchId)
-          .snapshots()
-          .map((snapshot) {
+          .get()
+          .then((snapshot) {
             return Credit.fromJson(snapshot.data()?[AppString.credit]);
           });
     } catch (e) {
-      debugPrint('$e ----- Error on GetCreditStream');
+      debugPrint('$e ----- Error on GetCredit');
       rethrow;
     }
   }

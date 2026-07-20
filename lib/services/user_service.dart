@@ -68,11 +68,11 @@ class UserService extends CloudDatabaseService {
     );
   }
 
-  Stream<Credit> streamUserCredit({
+  Future<Credit> getUserCredit({
     required String croupierId,
     required String branchId,
   }) {
-    return getCreditStream(croupierId: croupierId, branchId: branchId);
+    return getCredits(croupierId: croupierId, branchId: branchId);
   }
 
   Future<void> checkForUpdate() async {

@@ -15,15 +15,15 @@ final _userService = locator<UserService>();
 class _CreditState extends State<Credit> {
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder(
-      stream: _userService.streamUserCredit(
+    return FutureBuilder(
+      future: _userService.getUserCredit(
         croupierId: widget.name.split('.')[0],
         branchId: widget.name.split('.')[1],
       ),
-      builder: (context, snapsshots) {
-        return snapsshots.connectionState == ConnectionState.waiting
+      builder: (context, snapshot) {
+        return snapshot.connectionState == ConnectionState.waiting
             ? Text('loading...')
-            : snapsshots.data == null
+            : snapshot.data == null
             ? Text('No data')
             : Column(
               children: [
@@ -32,7 +32,7 @@ class _CreditState extends State<Credit> {
                   style: AppTextSstyle.baseBold.copyWith(color: Colors.grey),
                 ),
                 Text(
-                  (snapsshots.data?.availableCredit ?? 0).toString(),
+                  (snapshot.data?.availableCredit ?? 0).toString(),
                   style: AppTextSstyle.lgBold,
                 ),
               ],

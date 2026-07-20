@@ -182,28 +182,23 @@ class DashboardView extends StackedView<DashboardViewModel> {
                     : ListView.builder(
                       // shrinkWrap: true,
                       itemCount: viewModel.data!.users.values.length,
-                      itemBuilder:
-                          (context, index) => Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  Text(
-                                    viewModel.data!.users.values.elementAt(
-                                      index,
-                                    ),
-                                    style: AppTextSstyle.lgBold,
-                                  ),
-                                  Credit(
-                                    name: viewModel.data!.users.values
-                                        .elementAt(index),
-                                  ),
-                                ],
-                              ),
+                      itemBuilder: (context, index) {
+                        final userName = viewModel.data!.users.values.elementAt(
+                          index,
+                        );
+                        return Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                Text(userName, style: AppTextSstyle.lgBold),
+                                Credit(name: userName),
+                              ],
                             ),
                           ),
+                        );
+                      },
                     ),
               ][viewModel.selectedIndex],
           floatingActionButton: SpeedDial(
